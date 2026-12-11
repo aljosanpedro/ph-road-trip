@@ -1,6 +1,6 @@
-[gd_scene load_steps=3 format=3 ]
+[gd_scene format=3 uid="uid://cxd2q0urnum0"]
 
-[ext_resource type="Script" uid="uid://67t6pr2eatac" path="res://scenes/vn_parts/OverlayHistory/example_history_item.gd" id="1_dgoja"]
+[ext_resource type="Script" uid="uid://67t6pr2eatac" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_History/example_history_item.gd" id="1_dgoja"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_upgjp"]
 content_margin_left = 5.0
@@ -13,7 +13,7 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
-[node name="HistoryItem" type="PanelContainer"]
+[node name="HistoryItem" type="PanelContainer" unique_id=2091539612]
 offset_left = -37.0
 offset_top = 510.0
 offset_right = 1085.0
@@ -21,22 +21,22 @@ offset_bottom = 555.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_upgjp")
 script = ExtResource("1_dgoja")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=693968103]
 layout_mode = 2
 
-[node name="Icon" type="TextureRect" parent="HBoxContainer"]
+[node name="Icon" type="TextureRect" parent="HBoxContainer" unique_id=1289568125]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 4
 
-[node name="NameLabel" type="Label" parent="HBoxContainer"]
+[node name="NameLabel" type="Label" parent="HBoxContainer" unique_id=1737947025]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 0
 
-[node name="TextBox" type="RichTextLabel" parent="HBoxContainer"]
+[node name="TextBox" type="RichTextLabel" parent="HBoxContainer" unique_id=256543024]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3

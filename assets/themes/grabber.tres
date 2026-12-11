@@ -1,4 +1,4 @@
-[gd_resource type="StyleBoxTexture" load_steps=2 format=3 uid="uid://c7qupvks06cjs"]
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://c7qupvks06cjs"]
 
 [ext_resource type="Texture2D" uid="uid://diqjd042oygty" path="res://assets/images/audio/slide_horizontal_color.png" id="1_7agiu"]
 

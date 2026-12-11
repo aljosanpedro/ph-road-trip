@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://bvwus66gcy76w"]
+[gd_scene format=3 uid="uid://bvwus66gcy76w"]
 
 [ext_resource type="Script" uid="uid://d1hr2h250rqpl" path="res://scripts/locations/loc_3_makati.gd" id="1_euv1a"]
 
@@ -8,10 +8,10 @@ offsets = PackedFloat32Array(1, 1)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_m147w"]
 gradient = SubResource("Gradient_euv1a")
 
-[node name="Makati" type="Node2D"]
+[node name="Makati" type="Node2D" unique_id=989243030]
 script = ExtResource("1_euv1a")
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1267736041]
 offset_right = 1920.0
 offset_bottom = 1080.0
 texture = SubResource("GradientTexture1D_m147w")
