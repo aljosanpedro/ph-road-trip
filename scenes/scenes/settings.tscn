@@ -1,10 +1,10 @@
-[gd_scene load_steps=4 format=3 uid="uid://b0bgu2evrugl1"]
+[gd_scene format=3 uid="uid://b0bgu2evrugl1"]
 
 [ext_resource type="Script" uid="uid://dy7ud5o81drsj" path="res://scripts/scenes/settings.gd" id="1_5rnpi"]
 [ext_resource type="PackedScene" uid="uid://dglj23acmhple" path="res://scenes/scenes/title_screen.tscn" id="2_tt6xx"]
 [ext_resource type="Texture2D" uid="uid://dmwdqkx3e5rjy" path="res://assets/images/backgrounds/map.png" id="2_wfrsl"]
 
-[node name="Settings" type="Control"]
+[node name="Settings" type="Control" unique_id=231135952]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,7 +15,7 @@ mouse_filter = 2
 script = ExtResource("1_5rnpi")
 title_screen = ExtResource("2_tt6xx")
 
-[node name="TestBG" type="TextureRect" parent="."]
+[node name="TestBG" type="TextureRect" parent="." unique_id=1642783193]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -26,11 +26,11 @@ grow_vertical = 2
 texture = ExtResource("2_wfrsl")
 expand_mode = 3
 
-[node name="Screen" type="CanvasLayer" parent="."]
+[node name="Screen" type="CanvasLayer" parent="." unique_id=1832296692]
 layer = 2
 visible = false
 
-[node name="ColorRect" type="ColorRect" parent="Screen"]
+[node name="ColorRect" type="ColorRect" parent="Screen" unique_id=1033675181]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -38,7 +38,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.270588, 0.270588, 0.270588, 0.784314)
 
-[node name="Label" type="Label" parent="Screen/ColorRect"]
+[node name="Label" type="Label" parent="Screen/ColorRect" unique_id=1397378271]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -55,10 +55,10 @@ text = "Paused"
 horizontal_alignment = 1
 uppercase = true
 
-[node name="Button" type="CanvasLayer" parent="."]
+[node name="Button" type="CanvasLayer" parent="." unique_id=444615296]
 layer = 3
 
-[node name="MenuButton" type="MenuButton" parent="Button"]
+[node name="MenuButton" type="MenuButton" parent="Button" unique_id=1559374810]
 process_mode = 3
 anchors_preset = 1
 anchor_left = 1.0

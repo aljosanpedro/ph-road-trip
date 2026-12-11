@@ -1,4 +1,4 @@
-[gd_resource type="StyleBoxTexture" load_steps=2 format=3 uid="uid://yc75n3uv77lf"]
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://yc75n3uv77lf"]
 
 [ext_resource type="Texture2D" uid="uid://j8lspv5heyan" path="res://assets/images/dialogue/dialogue_namebox_background.png" id="1_ew0b0"]
 

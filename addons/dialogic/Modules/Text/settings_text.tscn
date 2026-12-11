@@ -1,10 +1,10 @@
-[gd_scene load_steps=4 format=3 uid="uid://cf3qks3v18xmr"]
+[gd_scene format=3 uid="uid://cf3qks3v18xmr"]
 
 [ext_resource type="Script" uid="uid://cdxck874xobqh" path="res://addons/dialogic/Modules/Text/settings_text.gd" id="2"]
 [ext_resource type="PackedScene" uid="uid://dpwhshre1n4t6" path="res://addons/dialogic/Editor/Events/Fields/field_options_dynamic.tscn" id="3"]
 [ext_resource type="PackedScene" uid="uid://dbpkta2tjsqim" path="res://addons/dialogic/Editor/Common/hint_tooltip_icon.tscn" id="3_s7xhj"]
 
-[node name="DialogText" type="VBoxContainer"]
+[node name="DialogText" type="VBoxContainer" unique_id=1267724771]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -12,45 +12,45 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1444535041]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Title3" type="Label" parent="VBoxContainer"]
+[node name="Title3" type="Label" parent="VBoxContainer" unique_id=518062694]
 layout_mode = 2
 theme_type_variation = &"DialogicSettingsSection"
 text = "Behaviour"
 
-[node name="VBox" type="GridContainer" parent="VBoxContainer"]
+[node name="VBox" type="GridContainer" parent="VBoxContainer" unique_id=1116584900]
 layout_mode = 2
 columns = 2
 
-[node name="DefaultSpeedLabel" type="HBoxContainer" parent="VBoxContainer/VBox"]
+[node name="DefaultSpeedLabel" type="HBoxContainer" parent="VBoxContainer/VBox" unique_id=1854402210]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/VBox/DefaultSpeedLabel"]
+[node name="Label" type="Label" parent="VBoxContainer/VBox/DefaultSpeedLabel" unique_id=1963966951]
 layout_mode = 2
 text = "Default letter speed"
 
-[node name="HintTooltip2" parent="VBoxContainer/VBox/DefaultSpeedLabel" instance=ExtResource("3_s7xhj")]
+[node name="HintTooltip2" parent="VBoxContainer/VBox/DefaultSpeedLabel" unique_id=361594822 instance=ExtResource("3_s7xhj")]
 layout_mode = 2
 tooltip_text = "The speed in seconds per character. A speed of 0 will reveal the full text instantly (still taking pauses into consideration)."
 texture = null
 hint_text = "The speed in seconds per character. A speed of 0 will reveal the full text instantly (still taking pauses into consideration)."
 
-[node name="DefaultSpeed" type="SpinBox" parent="VBoxContainer/VBox"]
+[node name="DefaultSpeed" type="SpinBox" parent="VBoxContainer/VBox" unique_id=1258215177]
 unique_name_in_owner = true
 layout_mode = 2
 step = 0.001
 
-[node name="InputActionLabel" type="HBoxContainer" parent="VBoxContainer/VBox"]
+[node name="InputActionLabel" type="HBoxContainer" parent="VBoxContainer/VBox" unique_id=803568138]
 layout_mode = 2
 
-[node name="Label2" type="Label" parent="VBoxContainer/VBox/InputActionLabel"]
+[node name="Label2" type="Label" parent="VBoxContainer/VBox/InputActionLabel" unique_id=959071314]
 layout_mode = 2
 text = "Input action"
 
-[node name="HintTooltip3" parent="VBoxContainer/VBox/InputActionLabel" instance=ExtResource("3_s7xhj")]
+[node name="HintTooltip3" parent="VBoxContainer/VBox/InputActionLabel" unique_id=678539474 instance=ExtResource("3_s7xhj")]
 layout_mode = 2
 tooltip_text = "The action that skips text and generally advances to the next event.
 You can modify actions in the Project Settings > Input Map."
@@ -58,19 +58,19 @@ texture = null
 hint_text = "The action that skips text and generally advances to the next event.
 You can modify actions in the Project Settings > Input Map."
 
-[node name="InputAction" parent="VBoxContainer/VBox" instance=ExtResource("3")]
+[node name="InputAction" parent="VBoxContainer/VBox" unique_id=326591167 instance=ExtResource("3")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/VBox"]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/VBox" unique_id=1618886065]
 layout_mode = 2
 
-[node name="Label3" type="Label" parent="VBoxContainer/VBox/HBoxContainer"]
+[node name="Label3" type="Label" parent="VBoxContainer/VBox/HBoxContainer" unique_id=409474780]
 layout_mode = 2
 text = "Text Reveal Skippable"
 
-[node name="HintTooltip4" parent="VBoxContainer/VBox/HBoxContainer" instance=ExtResource("3_s7xhj")]
+[node name="HintTooltip4" parent="VBoxContainer/VBox/HBoxContainer" unique_id=936846211 instance=ExtResource("3_s7xhj")]
 layout_mode = 2
 tooltip_text = "If enabled the revealing of text can be skipped with the input action.
 If disabled you can only advance to the next event when revealing has finnished."
@@ -78,21 +78,21 @@ texture = null
 hint_text = "If enabled the revealing of text can be skipped with the input action.
 If disabled you can only advance to the next event when revealing has finnished."
 
-[node name="Skippable" type="HBoxContainer" parent="VBoxContainer/VBox"]
+[node name="Skippable" type="HBoxContainer" parent="VBoxContainer/VBox" unique_id=727453751]
 layout_mode = 2
 
-[node name="Skippable" type="CheckBox" parent="VBoxContainer/VBox/Skippable"]
+[node name="Skippable" type="CheckBox" parent="VBoxContainer/VBox/Skippable" unique_id=161464480]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/VBox/Skippable"]
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/VBox/Skippable" unique_id=136277589]
 layout_mode = 2
 
-[node name="Label3" type="Label" parent="VBoxContainer/VBox/Skippable/HBoxContainer2"]
+[node name="Label3" type="Label" parent="VBoxContainer/VBox/Skippable/HBoxContainer2" unique_id=808273178]
 layout_mode = 2
 text = "Skip Delay:"
 
-[node name="HintTooltip4" parent="VBoxContainer/VBox/Skippable/HBoxContainer2" instance=ExtResource("3_s7xhj")]
+[node name="HintTooltip4" parent="VBoxContainer/VBox/Skippable/HBoxContainer2" unique_id=2046568191 instance=ExtResource("3_s7xhj")]
 layout_mode = 2
 tooltip_text = "Delay before you can skip. 
 
@@ -102,21 +102,21 @@ hint_text = "Delay before you can skip.
 
 Use this to prevent users from skipping through your timeline too quickly."
 
-[node name="SkippableDelay" type="SpinBox" parent="VBoxContainer/VBox/Skippable/HBoxContainer2"]
+[node name="SkippableDelay" type="SpinBox" parent="VBoxContainer/VBox/Skippable/HBoxContainer2" unique_id=1165281491]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 step = 0.01
 suffix = "s"
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer/VBox/Skippable"]
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer/VBox/Skippable" unique_id=704302924]
 layout_mode = 2
 
-[node name="Label3" type="Label" parent="VBoxContainer/VBox/Skippable/HBoxContainer3"]
+[node name="Label3" type="Label" parent="VBoxContainer/VBox/Skippable/HBoxContainer3" unique_id=1093560781]
 layout_mode = 2
 text = "Advance Delay:"
 
-[node name="HintTooltip4" parent="VBoxContainer/VBox/Skippable/HBoxContainer3" instance=ExtResource("3_s7xhj")]
+[node name="HintTooltip4" parent="VBoxContainer/VBox/Skippable/HBoxContainer3" unique_id=835357837 instance=ExtResource("3_s7xhj")]
 layout_mode = 2
 tooltip_text = "Delay before you can advance (if the text finishes revealing on its own). 
 
@@ -126,72 +126,72 @@ hint_text = "Delay before you can advance (only if the text finishes revealing o
 
 This is used to prevent players from advancing when they actually wanted to skip the revealing, but did so very shortly after the text was already fully revealed."
 
-[node name="AdvanceDelay" type="SpinBox" parent="VBoxContainer/VBox/Skippable/HBoxContainer3"]
+[node name="AdvanceDelay" type="SpinBox" parent="VBoxContainer/VBox/Skippable/HBoxContainer3" unique_id=847807270]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 step = 0.01
 suffix = "s"
 
-[node name="ColorNames" type="HBoxContainer" parent="VBoxContainer/VBox"]
+[node name="ColorNames" type="HBoxContainer" parent="VBoxContainer/VBox" unique_id=1932425907]
 layout_mode = 2
 
-[node name="Label4" type="Label" parent="VBoxContainer/VBox/ColorNames"]
+[node name="Label4" type="Label" parent="VBoxContainer/VBox/ColorNames" unique_id=1745376065]
 layout_mode = 2
 text = "Autocolor names"
 
-[node name="HintTooltip5" parent="VBoxContainer/VBox/ColorNames" instance=ExtResource("3_s7xhj")]
+[node name="HintTooltip5" parent="VBoxContainer/VBox/ColorNames" unique_id=2058845206 instance=ExtResource("3_s7xhj")]
 layout_mode = 2
 tooltip_text = "If enabled character names will be colored in the characters color in text events."
 texture = null
 hint_text = "If enabled character names will be colored in the characters color in text events."
 
-[node name="AutocolorNames" type="CheckBox" parent="VBoxContainer/VBox"]
+[node name="AutocolorNames" type="CheckBox" parent="VBoxContainer/VBox" unique_id=1762819591]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="TextPrefixLabel" type="HBoxContainer" parent="VBoxContainer/VBox"]
+[node name="TextPrefixLabel" type="HBoxContainer" parent="VBoxContainer/VBox" unique_id=932066385]
 layout_mode = 2
 
-[node name="Label4" type="Label" parent="VBoxContainer/VBox/TextPrefixLabel"]
+[node name="Label4" type="Label" parent="VBoxContainer/VBox/TextPrefixLabel" unique_id=1029044509]
 layout_mode = 2
 text = "Text prefix"
 
-[node name="HintTooltip5" parent="VBoxContainer/VBox/TextPrefixLabel" instance=ExtResource("3_s7xhj")]
+[node name="HintTooltip5" parent="VBoxContainer/VBox/TextPrefixLabel" unique_id=1629940775 instance=ExtResource("3_s7xhj")]
 layout_mode = 2
 tooltip_text = "If enabled character names will be colored in the characters color in text events."
 texture = null
 hint_text = "This is put before the text. Can be used to apply bbcode effects to all texts."
 
-[node name="TextPrefix" type="LineEdit" parent="VBoxContainer/VBox"]
+[node name="TextPrefix" type="LineEdit" parent="VBoxContainer/VBox" unique_id=1241690715]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="BBCodeEffectLabel" type="HBoxContainer" parent="VBoxContainer/VBox"]
+[node name="BBCodeEffectLabel" type="HBoxContainer" parent="VBoxContainer/VBox" unique_id=896645289]
 layout_mode = 2
 
-[node name="Label4" type="Label" parent="VBoxContainer/VBox/BBCodeEffectLabel"]
+[node name="Label4" type="Label" parent="VBoxContainer/VBox/BBCodeEffectLabel" unique_id=92908424]
 layout_mode = 2
 text = "Custom BBCode Effects"
 
-[node name="HintTooltip5" parent="VBoxContainer/VBox/BBCodeEffectLabel" instance=ExtResource("3_s7xhj")]
+[node name="HintTooltip5" parent="VBoxContainer/VBox/BBCodeEffectLabel" unique_id=1438844766 instance=ExtResource("3_s7xhj")]
 layout_mode = 2
 tooltip_text = "This is put before the text. Can be used to apply bbcode effects to all texts."
 texture = null
 hint_text = "Supply a list of bbcode effect resources (paths or uids) separated by comma."
 
-[node name="CustomBBCodeEffects" type="LineEdit" parent="VBoxContainer/VBox"]
+[node name="CustomBBCodeEffects" type="LineEdit" parent="VBoxContainer/VBox" unique_id=1694029582]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer/VBox"]
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer/VBox" unique_id=473626970]
 layout_mode = 2
 
-[node name="Label5" type="Label" parent="VBoxContainer/VBox/HBoxContainer3"]
+[node name="Label5" type="Label" parent="VBoxContainer/VBox/HBoxContainer3" unique_id=1934136226]
 layout_mode = 2
 text = "New lines as new events"
 
-[node name="HintTooltip7" parent="VBoxContainer/VBox/HBoxContainer3" instance=ExtResource("3_s7xhj")]
+[node name="HintTooltip7" parent="VBoxContainer/VBox/HBoxContainer3" unique_id=2143821799 instance=ExtResource("3_s7xhj")]
 layout_mode = 2
 tooltip_text = "If enabled dialogic, new lines will be treated as [n] effects,
 seemingly waiting for input before starting a new text."
@@ -199,14 +199,14 @@ texture = null
 hint_text = "If enabled dialogic, new lines will be treated as [n] effects,
 seemingly waiting for input before starting a new text."
 
-[node name="HBoxContainer4" type="HBoxContainer" parent="VBoxContainer/VBox"]
+[node name="HBoxContainer4" type="HBoxContainer" parent="VBoxContainer/VBox" unique_id=1712751178]
 layout_mode = 2
 
-[node name="NewEvents" type="CheckBox" parent="VBoxContainer/VBox/HBoxContainer4"]
+[node name="NewEvents" type="CheckBox" parent="VBoxContainer/VBox/HBoxContainer4" unique_id=1648024658]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="NewEventOption" type="OptionButton" parent="VBoxContainer/VBox/HBoxContainer4"]
+[node name="NewEventOption" type="OptionButton" parent="VBoxContainer/VBox/HBoxContainer4" unique_id=170068815]
 unique_name_in_owner = true
 layout_mode = 2
 selected = 0
@@ -217,18 +217,18 @@ popup/item_0/id = 0
 popup/item_1/text = "Appended"
 popup/item_1/id = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=540855709]
 layout_mode = 2
 
-[node name="HBoxContainer AutoAdvance" type="HBoxContainer" parent="VBoxContainer"]
+[node name="HBoxContainer AutoAdvance" type="HBoxContainer" parent="VBoxContainer" unique_id=406108522]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="VBoxContainer/HBoxContainer AutoAdvance"]
+[node name="Title" type="Label" parent="VBoxContainer/HBoxContainer AutoAdvance" unique_id=44444975]
 layout_mode = 2
 theme_type_variation = &"DialogicSettingsSection"
 text = "Auto-Advance"
 
-[node name="HintTooltip" parent="VBoxContainer/HBoxContainer AutoAdvance" instance=ExtResource("3_s7xhj")]
+[node name="HintTooltip" parent="VBoxContainer/HBoxContainer AutoAdvance" unique_id=352259333 instance=ExtResource("3_s7xhj")]
 layout_mode = 2
 tooltip_text = "Autoadvance is the concept of automatically progressing to the next event upon completing text display, usually after a certain delay.
 
@@ -252,24 +252,24 @@ Unless manual advancement is disabled, the Auto-Advance time can always be skipp
 
 The Auto-Advance will wait for Voice audio to finish playing. This behaviour can be disabled via code. "
 
-[node name="AutoadvanceSettings" type="GridContainer" parent="VBoxContainer"]
+[node name="AutoadvanceSettings" type="GridContainer" parent="VBoxContainer" unique_id=1744262634]
 layout_mode = 2
 columns = 2
 
-[node name="HBox_BaseDelay2" type="HBoxContainer" parent="VBoxContainer/AutoadvanceSettings"]
+[node name="HBox_BaseDelay2" type="HBoxContainer" parent="VBoxContainer/AutoadvanceSettings" unique_id=970469606]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/AutoadvanceSettings/HBox_BaseDelay2"]
+[node name="Label" type="Label" parent="VBoxContainer/AutoadvanceSettings/HBox_BaseDelay2" unique_id=1209209671]
 layout_mode = 2
 text = "Base Delay"
 
-[node name="HintTooltip" parent="VBoxContainer/AutoadvanceSettings/HBox_BaseDelay2" instance=ExtResource("3_s7xhj")]
+[node name="HintTooltip" parent="VBoxContainer/AutoadvanceSettings/HBox_BaseDelay2" unique_id=1384575929 instance=ExtResource("3_s7xhj")]
 layout_mode = 2
 tooltip_text = "This is the base delay for autoadvancment."
 texture = null
 hint_text = "This is the base delay for autoadvancment."
 
-[node name="FixedDelay" type="SpinBox" parent="VBoxContainer/AutoadvanceSettings"]
+[node name="FixedDelay" type="SpinBox" parent="VBoxContainer/AutoadvanceSettings" unique_id=139145017]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 2
@@ -277,14 +277,14 @@ step = 0.01
 value = 1.0
 suffix = "s"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/AutoadvanceSettings"]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/AutoadvanceSettings" unique_id=372702333]
 layout_mode = 2
 
-[node name="Label2" type="Label" parent="VBoxContainer/AutoadvanceSettings/HBoxContainer"]
+[node name="Label2" type="Label" parent="VBoxContainer/AutoadvanceSettings/HBoxContainer" unique_id=1487522437]
 layout_mode = 2
 text = "Additional Delay"
 
-[node name="HintTooltip2" parent="VBoxContainer/AutoadvanceSettings/HBoxContainer" instance=ExtResource("3_s7xhj")]
+[node name="HintTooltip2" parent="VBoxContainer/AutoadvanceSettings/HBoxContainer" unique_id=1008676922 instance=ExtResource("3_s7xhj")]
 layout_mode = 2
 tooltip_text = "An additional delay per character or word can be added.
 
@@ -294,10 +294,10 @@ hint_text = "An additional delay per character or word can be added.
 
 Note: When changing values via code, you can actually use both modes simultaniously."
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/AutoadvanceSettings"]
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/AutoadvanceSettings" unique_id=503958485]
 layout_mode = 2
 
-[node name="AdditionalDelayMode" type="OptionButton" parent="VBoxContainer/AutoadvanceSettings/HBoxContainer2"]
+[node name="AdditionalDelayMode" type="OptionButton" parent="VBoxContainer/AutoadvanceSettings/HBoxContainer2" unique_id=2128900149]
 unique_name_in_owner = true
 layout_mode = 2
 selected = 0
@@ -310,20 +310,20 @@ popup/item_1/id = 1
 popup/item_2/text = "Per Character"
 popup/item_2/id = 2
 
-[node name="AdditionalDelay" type="SpinBox" parent="VBoxContainer/AutoadvanceSettings/HBoxContainer2"]
+[node name="AdditionalDelay" type="SpinBox" parent="VBoxContainer/AutoadvanceSettings/HBoxContainer2" unique_id=1810349734]
 unique_name_in_owner = true
 layout_mode = 2
 step = 0.001
 
-[node name="AutoadvanceIgnoreCharacters" type="HBoxContainer" parent="VBoxContainer/AutoadvanceSettings/HBoxContainer2"]
+[node name="AutoadvanceIgnoreCharacters" type="HBoxContainer" parent="VBoxContainer/AutoadvanceSettings/HBoxContainer2" unique_id=538898502]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Label3" type="Label" parent="VBoxContainer/AutoadvanceSettings/HBoxContainer2/AutoadvanceIgnoreCharacters"]
+[node name="Label3" type="Label" parent="VBoxContainer/AutoadvanceSettings/HBoxContainer2/AutoadvanceIgnoreCharacters" unique_id=1621303462]
 layout_mode = 2
 text = "Ignored Characters"
 
-[node name="HintTooltip3" parent="VBoxContainer/AutoadvanceSettings/HBoxContainer2/AutoadvanceIgnoreCharacters" instance=ExtResource("3_s7xhj")]
+[node name="HintTooltip3" parent="VBoxContainer/AutoadvanceSettings/HBoxContainer2/AutoadvanceIgnoreCharacters" unique_id=128126711 instance=ExtResource("3_s7xhj")]
 layout_mode = 2
 tooltip_text = "An ignored character will add no delay, this is useful to exclude interpunction and whitespaces.
 
@@ -335,24 +335,24 @@ hint_text = "An ignored character will add no delay, this is useful to exclude i
 If disabled, the general line of text length will be used, stripping the BBCode tags first.
 If enabled, the text will be scanned and the matching characters will be skipped."
 
-[node name="IgnoredCharactersEnabled" type="CheckBox" parent="VBoxContainer/AutoadvanceSettings/HBoxContainer2/AutoadvanceIgnoreCharacters"]
+[node name="IgnoredCharactersEnabled" type="CheckBox" parent="VBoxContainer/AutoadvanceSettings/HBoxContainer2/AutoadvanceIgnoreCharacters" unique_id=1873063487]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="IgnoredCharacters" type="LineEdit" parent="VBoxContainer/AutoadvanceSettings/HBoxContainer2/AutoadvanceIgnoreCharacters"]
+[node name="IgnoredCharacters" type="LineEdit" parent="VBoxContainer/AutoadvanceSettings/HBoxContainer2/AutoadvanceIgnoreCharacters" unique_id=1508803439]
 unique_name_in_owner = true
 layout_mode = 2
 text = "/\\\\,.( ); ?!-+\"'"
 expand_to_text_length = true
 
-[node name="HBox_BaseDelay" type="HBoxContainer" parent="VBoxContainer/AutoadvanceSettings"]
+[node name="HBox_BaseDelay" type="HBoxContainer" parent="VBoxContainer/AutoadvanceSettings" unique_id=3955739]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/AutoadvanceSettings/HBox_BaseDelay"]
+[node name="Label" type="Label" parent="VBoxContainer/AutoadvanceSettings/HBox_BaseDelay" unique_id=1306711715]
 layout_mode = 2
 text = "Enabled at the start"
 
-[node name="HintTooltip" parent="VBoxContainer/AutoadvanceSettings/HBox_BaseDelay" instance=ExtResource("3_s7xhj")]
+[node name="HintTooltip" parent="VBoxContainer/AutoadvanceSettings/HBox_BaseDelay" unique_id=1783735874 instance=ExtResource("3_s7xhj")]
 layout_mode = 2
 tooltip_text = "While you would usually enable Auto-Advance via code,
 if this is true it will be initially enabled.
@@ -362,22 +362,22 @@ hint_text = "While you would usually enable Auto-Advance via code,
 if this is true it will be initially enabled.
 This kind of Auto-Advance (system) only stops when disabled via code. "
 
-[node name="AutoAdvance" type="CheckBox" parent="VBoxContainer/AutoadvanceSettings"]
+[node name="AutoAdvance" type="CheckBox" parent="VBoxContainer/AutoadvanceSettings" unique_id=586621299]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="HSeparator2" type="HSeparator" parent="VBoxContainer"]
+[node name="HSeparator2" type="HSeparator" parent="VBoxContainer" unique_id=1319187670]
 layout_mode = 2
 
-[node name="HBoxContainer AutoSkip" type="HBoxContainer" parent="VBoxContainer"]
+[node name="HBoxContainer AutoSkip" type="HBoxContainer" parent="VBoxContainer" unique_id=933422313]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="VBoxContainer/HBoxContainer AutoSkip"]
+[node name="Title" type="Label" parent="VBoxContainer/HBoxContainer AutoSkip" unique_id=1122387398]
 layout_mode = 2
 theme_type_variation = &"DialogicSettingsSection"
 text = "Auto-Skip"
 
-[node name="HintTooltip" parent="VBoxContainer/HBoxContainer AutoSkip" instance=ExtResource("3_s7xhj")]
+[node name="HintTooltip" parent="VBoxContainer/HBoxContainer AutoSkip" unique_id=1260289142 instance=ExtResource("3_s7xhj")]
 layout_mode = 2
 tooltip_text = "Auto-Skip is the concept of automatically skipping Timeline Events to the next unread Text Event or Event demanding user inputs (e.g. Choice, Wait Input, and Text Input).
 
@@ -397,18 +397,18 @@ By default, Auto-Skip will cancel on user input.
 You can disable this by calling:
 Dialogic.Inputs.auto_skip.disable_on_user_input = false"
 
-[node name="AutoskipSettings" type="GridContainer" parent="VBoxContainer"]
+[node name="AutoskipSettings" type="GridContainer" parent="VBoxContainer" unique_id=1525830894]
 layout_mode = 2
 columns = 2
 
-[node name="HBox_BaseDelay2" type="HBoxContainer" parent="VBoxContainer/AutoskipSettings"]
+[node name="HBox_BaseDelay2" type="HBoxContainer" parent="VBoxContainer/AutoskipSettings" unique_id=1679909006]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/AutoskipSettings/HBox_BaseDelay2"]
+[node name="Label" type="Label" parent="VBoxContainer/AutoskipSettings/HBox_BaseDelay2" unique_id=1626915978]
 layout_mode = 2
 text = "Time per Event"
 
-[node name="HintTooltip" parent="VBoxContainer/AutoskipSettings/HBox_BaseDelay2" instance=ExtResource("3_s7xhj")]
+[node name="HintTooltip" parent="VBoxContainer/AutoskipSettings/HBox_BaseDelay2" unique_id=2050349404 instance=ExtResource("3_s7xhj")]
 layout_mode = 2
 tooltip_text = "The time until Auto-Skip will execute the next event.
 
@@ -420,7 +420,7 @@ hint_text = "The time until Auto-Skip will execute the next event.
 If this is set to 0.1s, each event should finish within that time.
 Custom events must respect this time, built-in events already handle Auto-Skip."
 
-[node name="AutoskipTimePerEvent" type="SpinBox" parent="VBoxContainer/AutoskipSettings"]
+[node name="AutoskipTimePerEvent" type="SpinBox" parent="VBoxContainer/AutoskipSettings" unique_id=1983080364]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 2
@@ -428,18 +428,18 @@ step = 0.01
 value = 0.1
 suffix = "s"
 
-[node name="HSeparator3" type="HSeparator" parent="VBoxContainer"]
+[node name="HSeparator3" type="HSeparator" parent="VBoxContainer" unique_id=841352167]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1517257402]
 layout_mode = 2
 
-[node name="Title2" type="Label" parent="VBoxContainer/HBoxContainer"]
+[node name="Title2" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=546350478]
 layout_mode = 2
 theme_type_variation = &"DialogicSettingsSection"
 text = "Auto-Pauses"
 
-[node name="HintTooltip" parent="VBoxContainer/HBoxContainer" instance=ExtResource("3_s7xhj")]
+[node name="HintTooltip" parent="VBoxContainer/HBoxContainer" unique_id=527678218 instance=ExtResource("3_s7xhj")]
 layout_mode = 2
 tooltip_text = "Adds pauses after certain letters.
 
@@ -451,32 +451,32 @@ hint_text = "Adds pauses after certain letters.
 Each set can contain multiple letters that will (individually)
 have a pause of the given length added after them."
 
-[node name="Add" type="Button" parent="VBoxContainer/HBoxContainer"]
+[node name="Add" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=469652451]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
 text = "Add set"
 
-[node name="AutoPauseSets" type="GridContainer" parent="VBoxContainer"]
+[node name="AutoPauseSets" type="GridContainer" parent="VBoxContainer" unique_id=358422573]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 columns = 3
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer"]
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer" unique_id=65681997]
 layout_mode = 2
 
-[node name="Label5" type="Label" parent="VBoxContainer/HBoxContainer3"]
+[node name="Label5" type="Label" parent="VBoxContainer/HBoxContainer3" unique_id=1936487726]
 layout_mode = 2
 text = "Absolute auto-pause times"
 
-[node name="HintTooltip7" parent="VBoxContainer/HBoxContainer3" instance=ExtResource("3_s7xhj")]
+[node name="HintTooltip7" parent="VBoxContainer/HBoxContainer3" unique_id=234239613 instance=ExtResource("3_s7xhj")]
 layout_mode = 2
 tooltip_text = "If not enabled autopauses will be multiplied by the speed and user speed. When enabled those will be ignored."
 texture = null
 hint_text = "If not enabled autopauses will be multiplied by the speed and user speed. When enabled those will be ignored."
 
-[node name="AutoPausesAbsolute" type="CheckBox" parent="VBoxContainer/HBoxContainer3"]
+[node name="AutoPausesAbsolute" type="CheckBox" parent="VBoxContainer/HBoxContainer3" unique_id=807875922]
 unique_name_in_owner = true
 layout_mode = 2
 
