@@ -23,7 +23,7 @@ jobs:
           image: barichello/godot-ci:4.8
         steps:
           - name: Checkout
-            uses: actions/checkout@v7.0.0
+            uses: actions/checkout@v7.0.1
             with:
               lfs: true
           - name: Setup
@@ -79,7 +79,7 @@ jobs:
         image: barichello/godot-ci:4.8
       steps:
         - name: Checkout
-          uses: actions/checkout@v7.0.0
+          uses: actions/checkout@v7.0.1
           with:
             lfs: true
             
@@ -133,7 +133,7 @@ jobs:
         image: barichello/godot-ci:4.8
       steps:
         - name: Checkout
-          uses: actions/checkout@v7.0.0
+          uses: actions/checkout@v7.0.1
           with:
             lfs: true
           
@@ -182,7 +182,7 @@ jobs:
           image: barichello/godot-ci:4.8
         steps:
             - name: Checkout
-              uses: actions/checkout@v7.0.0
+              uses: actions/checkout@v7.0.1
               with:
                 lfs: true
             - name: Setup
@@ -394,7 +394,7 @@ jobs:
     #   runs-on: ubuntu-latest
     #   steps:
     #     - name: Checkout
-    #       uses: actions/checkout@v7.0.0
+    #       uses: actions/checkout@v7.0.1
     #       with:
     #         lfs: true
             
