@@ -9,7 +9,7 @@ on:
 # NOTE: If your `project.godot` is at the repository root, set `PROJECT_PATH` below to ".".
 
 env:
-    GODOT_VERSION: 4.7.2
+    GODOT_VERSION: 4.8
     EXPORT_NAME: watermarked
     PROJECT_PATH: .
 
@@ -20,7 +20,7 @@ jobs:
         name: Windows Export and Push to Itch.io
         runs-on: ubuntu-latest
         container:
-          image: barichello/godot-ci:4.7.2
+          image: barichello/godot-ci:4.8
         steps:
           - name: Checkout
             uses: actions/checkout@v7.0.0
@@ -76,7 +76,7 @@ jobs:
       name: Linux Export and Push to Itch.io
       runs-on: ubuntu-latest  # Use 22.04 with godot 4
       container:
-        image: barichello/godot-ci:4.7.2
+        image: barichello/godot-ci:4.8
       steps:
         - name: Checkout
           uses: actions/checkout@v7.0.0
@@ -130,7 +130,7 @@ jobs:
       name: Mac Export and Push to Itch.io
       runs-on: ubuntu-latest  # Use 22.04 with godot 4
       container:
-        image: barichello/godot-ci:4.7.2
+        image: barichello/godot-ci:4.8
       steps:
         - name: Checkout
           uses: actions/checkout@v7.0.0
@@ -179,7 +179,7 @@ jobs:
         name: Web Export and Push to Itch.io
         runs-on: ubuntu-latest
         container:
-          image: barichello/godot-ci:4.7.2
+          image: barichello/godot-ci:4.8
         steps:
             - name: Checkout
               uses: actions/checkout@v7.0.0
@@ -254,9 +254,83 @@ jobs:
             #     user_email: "github-actions[bot]@users.noreply.github.com"
             #     commit_message: "Publish to gh-pages"
 
+    export-android:
+      name: Android Export and Push to Itch.io
+      runs-on: ubuntu-latest # Use 22.04 with godot 4
+      container:
+        image: barichello/godot-ci:4.8
+      steps:
+        - name: Checkout
+          uses: actions/checkout@v7.0.1
+          with:
+            lfs: true
+
+        - name: Setup JDK 17
+          uses: actions/setup-java@v6.3.0
+          with:
+            distribution: temurin
+            java-version: 17
+        - name: Update Android SDK for Godot 4.8
+          run: |
+            yes | sdkmanager --licenses > /dev/null
+            sdkmanager "platform-tools" "build-tools;36.1.0" "platforms;android-36" \
+                      "cmake;3.22.1" "ndk;29.0.14206865"
+
+        - name: Point Godot at the new JDK
+          run: |
+            sed -i 's|^export/android/java_sdk_path.*|export/android/java_sdk_path = "'"$JAVA_HOME"'"|' /root/.config/godot/editor_settings-4.8.tres
+            grep java_sdk_path /root/.config/godot/editor_settings-4.8.tres
+            ls "$JAVA_HOME/bin" | grep -E '^(java|javac|jarsigner|keytool)$'
+
+        - name: Setup
+          run: |
+            mkdir -v -p ~/.local/share/godot/export_templates/
+            mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+
+        - name: Import Assets
+          run: |
+            cd $PROJECT_PATH
+            godot --headless --verbose --editor --quit
+        
+        - name: Android Build
+          env:
+            SECRET_RELEASE_KEYSTORE_BASE64: ${{ secrets.SECRET_RELEASE_KEYSTORE_BASE64 }}
+            SECRET_RELEASE_KEYSTORE_USER: ${{ secrets.SECRET_RELEASE_KEYSTORE_USER }}
+            SECRET_RELEASE_KEYSTORE_PASSWORD: ${{ secrets.SECRET_RELEASE_KEYSTORE_PASSWORD }}
+          run: |
+            echo "${{ secrets.SECRET_RELEASE_KEYSTORE_BASE64 }}" | base64 --decode > /root/release.keystore
+            test -s /root/release.keystore || { echo "release keystore is empty, check the RELEASE_KEYSTORE_BASE64 secret"; exit 1; }
+            mkdir -v -p build/android
+            EXPORT_DIR="$(readlink -f build)"
+            cd $PROJECT_PATH
+            sed 's@keystore/release=".*"@keystore/release="'/root/release.keystore'"@g' -i export_presets.cfg
+            sed 's@keystore/release_user=".*"@keystore/release_user="'${{ secrets.SECRET_RELEASE_KEYSTORE_USER }}'"@g' -i export_presets.cfg
+            sed 's@keystore/release_password=".*"@keystore/release_password="'${{ secrets.SECRET_RELEASE_KEYSTORE_PASSWORD }}'"@g' -i export_presets.cfg
+            godot --headless --verbose --export-release "Android" $EXPORT_DIR/android/$EXPORT_NAME.apk
+
+        - name: Upload Artifact
+          uses: actions/upload-artifact@v7.0.1
+          with:
+            name: android
+            path: build/android
+
+        - name: Place API Key to butler_creds
+          run: |
+            mkdir -p ~/.config/itch/
+            touch ~/.config/itch/butler_creds
+            echo -n ${{ secrets.Itch_API_Key }} | cat > ~/.config/itch/butler_creds
+
+        - name: Logging in to Itch
+          run: |
+            butler login
+
+        - name: Push Android Version to Itch
+          run: |
+            butler push build/android/$EXPORT_NAME.apk aljowo/watermarked:android-stable
+
     create-release:
         permissions: write-all
-        needs: [export-windows, export-web, export-linux, export-mac]
+        needs: [export-windows, export-web, export-linux, export-mac, export-android]
         name: Creating Releases
         runs-on: ubuntu-latest
         steps:
@@ -284,6 +358,12 @@ jobs:
                 name: web
                 path: build/mac/
 
+            - name: Download Android Artifact
+              uses: actions/download-artifact@v8.0.1
+              with:
+                name: web
+                path: build/android/
+
             - name: Zipping for Windows Release
               run: |
                 cd build/windows/
@@ -305,7 +385,7 @@ jobs:
                 token: ${{ secrets.GITHUB_TOKEN }}
                 generateReleaseNotes: true
                 tag: ${{ github.ref_name }}
-                artifacts: "build/web/web_${{  github.ref_name }}.zip,build/windows/windows_${{  github.ref_name }}.zip,build/linux/linux_${{  github.ref_name }}.zip,build/mac/$EXPORT_NAME.zip"
+                artifacts: "build/web/web_${{  github.ref_name }}.zip,build/windows/windows_${{  github.ref_name }}.zip,build/linux/linux_${{  github.ref_name }}.zip,build/mac/$EXPORT_NAME.zip,build/android/$EXPORT_NAME.apk"
 
     # publish-on-github-pages:
     #   permissions: write-all
